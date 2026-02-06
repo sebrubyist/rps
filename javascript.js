@@ -1,6 +1,3 @@
-let humanScore = 0;
-let computerScore = 0;
-
 function playRound(humanChoice, computerChoice) {
   let winner;
   if (humanChoice === computerChoice) {
@@ -52,17 +49,38 @@ function getHumanChoice() {
   return input;
 }
 
-const humanChoice = getHumanChoice();
-const computerChoice = getComputerChoice();
+function playGame() {
+  let humanScore = 0;
+  let computerScore = 0;
+  const maxRounds = 5;
+  let currentRound = 1;
 
-const winner = playRound(humanChoice, computerChoice);
+  while (currentRound <= maxRounds) {
+    const humanChoice = getHumanChoice();
+    const computerChoice = getComputerChoice();
 
-if (winner === "player") {
-  console.log(`You WIN! ${humanChoice} beats ${computerChoice}`);
-  humanScore++;
-} else if (winner === "computer") {
-  console.log(`You LOSE! ${computerChoice} beats ${humanChoice}.`);
-  computerScore++;
-} else {
-  console.log(`DRAW! Both picked ${humanChoice}`);
+    const winner = playRound(humanChoice, computerChoice);
+
+    if (winner === "player") {
+      console.log(`You WIN! ${humanChoice} beats ${computerChoice}`);
+      humanScore++;
+    } else if (winner === "computer") {
+      console.log(`You LOSE! ${computerChoice} beats ${humanChoice}.`);
+      computerScore++;
+    } else {
+      console.log(`DRAW! Both picked ${humanChoice}`);
+    }
+
+    currentRound++;
+  }
+
+  console.log(`Player score: ${humanScore}.`)
+  console.log(`Computer score: ${computerScore}.`)
+  if (humanScore === computerScore) {
+    console.log("It's a draw!");
+  } else {
+    console.log(`${humanScore > computerScore ? "Player" : "Computer"} wins!`)
+  }
 }
+
+playGame();
